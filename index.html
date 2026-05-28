@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBTI性格测试</title>
+    <style>
+        body{max-width:700px;margin:30px auto;padding:0 20px;font-family:system-ui}
+        .q{margin:20px 0;padding:15px;border:1px solid #eee;border-radius:8px}
+        button{padding:12px 30px;background:#2ea44f;color:#fff;border:none;border-radius:6px;font-size:16px;cursor:pointer}
+        #result{margin-top:30px;padding:20px;border:1px solid #2ea44f;border-radius:8px;display:none}
+    </style>
+</head>
+<body>
+    <h2>SBTI 简易性格测评</h2>
+    <div id="wrap"></div>
+    <button onclick="calc()">提交查看结果</button>
+    <div id="result"></div>
+
+    <script>
+        const questions = [
+            {t:"喜欢提前规划日程",d:"E"},
+            {t:"更喜欢独处恢复精力",d:"I"},
+            {t:"做事重视细节实际",d:"S"},
+            {t:"做决定优先理性逻辑",d:"T"},
+            {t:"乐于主动社交表达",d:"E"},
+            {t:"偏爱想象与未来可能性",d:"N"},
+            {t:"看重人情感受做选择",d:"F"},
+            {t:"生活随性不喜欢死板计划",d:"P"},
+            {t:"容易主动发起聊天",d:"E"},
+            {t:"关注现实具体事物",d:"S"},
+            {t:"在意他人情绪感受",d:"F"},
+            {t:"习惯立刻安排好事项",d:"J"},
+            {t:"社交后容易疲惫",d:"I"},
+            {t:"喜欢脑洞抽象思考",d:"N"},
+            {t:"对错优先不讲情面",d:"T"},
+            {t:"临时安排也很自在",d:"P"},
+            {t:"聚会后充满活力",d:"E"},
+            {t:"相信直觉多于经验",d:"N"},
+            {t:"讲道理大于共情",d:"T"},
+            {t:"凡事喜欢确定结果",d:"J"}
+        ];
+        const opt = ["非常符合","比较符合","中立","不太符合","完全不符合"];
+        let html = "";
+        questions.forEach((q,i)=>{
+            html += `<div class="q"><p>${i+1}. ${q.t}</p>`;
+            opt.forEach((o,j)=>{
+                html += `<label><input type="radio" name="q${i}" value="${j}"> ${o}   </label>`;
+            })
+            html += `</div>`;
+        })
+        document.getElementById("wrap").innerHTML = html;
+
+        function calc(){
+            let score = {E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};
+            for(let i=0;i<questions.length;i++){
+                let r = document.querySelector(`input[name="q${i}"]:checked`);
+                if(!r){alert("请答完全部题目");return;}
+                let val = parseInt(r.value);
+                let key = questions[i].d;
+                score[key] += (4-val);
+            }
+            let res = "";
+            res += score.E>score.I?"E":"I";
+            res += score.S>score.N?"S":"N";
+            res += score.T>score.F?"T":"F";
+            res += score.J>score.P?"J":"P";
+            document.getElementById("result").style.display = "block";
+            document.getElementById("result").innerHTML = `<h3>你的SBTI结果：${res}</h3><p>本测试为简易参考版，结果仅供趣味了解性格倾向。</p>`;
+        }
+    </script>
+</body>
+</html>
